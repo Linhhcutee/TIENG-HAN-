@@ -1,0 +1,46 @@
+name: Build HanIPA iOS (.ipa)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Build HanIPA.app (Release, iphoneos, unsigned)
+        run: |
+          xcodebuild \
+            -project HanIPA.xcodeproj \
+            -scheme HanIPA \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Package HanIPA.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/HanIPA.app Payload/
+          zip -r HanIPA.ipa Payload
+          ls -lh HanIPA.ipa
+
+      - name: Upload HanIPA.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HanIPA-ipa
+          path: HanIPA.ipa
+          retention-days: 30
