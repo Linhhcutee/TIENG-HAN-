@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HanIPA" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>HanIPA - Học Tiếng Hàn IPA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top iOS Navigation Bar -->
+    <header class="top-bar">
+      <h1 id="page-title">Học IPA Tiếng Hàn</h1>
+      <div class="top-actions">
+        <button id="btn-speed" class="pill-btn" title="Tốc độ đọc">🐢 0.65x</button>
+        <button id="btn-quick-ipa" class="pill-btn primary-outline">🔍 Tra IPA</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="main-content" class="main-content">
+      <!-- Tab 1: IPA & Ghép âm -->
+      <section id="tab-ipa" class="tab-view active"></section>
+
+      <!-- Tab 2: Từ vựng & Flashcard -->
+      <section id="tab-vocab" class="tab-view"></section>
+
+      <!-- Tab 3: Tạo câu S-O-V -->
+      <section id="tab-builder" class="tab-view"></section>
+
+      <!-- Tab 4: Luyện giao tiếp -->
+      <section id="tab-practice" class="tab-view"></section>
+    </main>
+
+    <!-- iOS Bottom Tab Bar -->
+    <nav class="tab-bar" aria-label="Điều hướng chính">
+      <button class="tab-btn active" data-tab="ipa">
+        <span class="tab-icon">🎙️</span>
+        <span class="tab-label">IPA & Ghép âm</span>
+      </button>
+      <button class="tab-btn" data-tab="vocab">
+        <span class="tab-icon">🗂️</span>
+        <span class="tab-label">Từ vựng</span>
+      </button>
+      <button class="tab-btn" data-tab="builder">
+        <span class="tab-icon">💬</span>
+        <span class="tab-label">Tạo câu</span>
+      </button>
+      <button class="tab-btn" data-tab="practice">
+        <span class="tab-icon">🗣️</span>
+        <span class="tab-label">Giao tiếp</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Tra IPA Nhanh -->
+  <div id="modal-quick-ipa" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Tra IPA Nhanh</h2>
+        <button id="close-quick-ipa" class="close-btn">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-text">Nhập hoặc dán chữ tiếng Hàn để xem phiên âm IPA chuẩn (tự động liên âm & biến âm) và nghe phát âm.</p>
+        <label class="field-label" for="quick-ipa-input">Chữ Hangul</label>
+        <textarea id="quick-ipa-input" rows="2" placeholder="Ví dụ: 감사합니다">한국어를 매일 연습해요</textarea>
+
+        <div class="ipa-result-box" id="quick-ipa-result"></div>
+
+        <div class="btn-row">
+          <button id="quick-speak-normal" class="btn primary flex-1">🔊 Nghe chuẩn</button>
+          <button id="quick-speak-slow" class="btn outline flex-1">🐢 Nghe chậm</button>
+        </div>
+
+        <label class="field-label" for="quick-ipa-meaning" style="margin-top:12px;">Nghĩa tiếng Việt (tuỳ chọn để lưu)</label>
+        <input id="quick-ipa-meaning" type="text" placeholder="Ví dụ: Tôi luyện tiếng Hàn mỗi ngày" />
+        <button id="quick-save-btn" class="btn teal full-width" style="margin-top:10px;">🔖 Lưu vào sổ câu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Flashcard / Luyện câu -->
+  <div id="modal-study" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="study-modal-title">Ôn Flashcard</h2>
+        <button id="close-study-modal" class="close-btn">Xong</button>
+      </div>
+      <div id="study-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="ipa-engine.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
